@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "ContactRequest": {
+      "title": "Demande de contact",
+      "description": "Une demande de consultation soumise par un client potentiel.",
+      "type": "object",
+      "properties": {
+        "lastName": { "type": "string", "description": "Nom de famille" },
+        "firstName": { "type": "string", "description": "Prénom" },
+        "email": { "type": "string", "description": "Email professionnel" },
+        "phone": { "type": "string", "description": "Numéro de téléphone" },
+        "needType": { "type": "string", "description": "Type de besoin (maintenance, audit, etc.)" },
+        "sector": { "type": "string", "description": "Secteur d'activité" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "message": { "type": "string", "description": "Message détaillé" },
+        "createdAt": { "type": "string", "description": "Date de soumission server-side" }
+      },
+      "required": ["lastName", "firstName", "email", "needType", "sector", "message", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "Événement Analytique",
+      "description": "Capture le comportement utilisateur (visites, clics, etc.)",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["page_view", "click", "form_submit"] },
+        "path": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "userAgent": { "type": "string" },
+        "referrer": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["type", "path", "sessionId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "contacts/{contactId}": {
+      "schema": "ContactRequest",
+      "description": "Collection des demandes de contact"
+    },
+    "analytics/{eventId}": {
+      "schema": "AnalyticsEvent",
+      "description": "Logs d'activité utilisateur"
+    }
+  }
+}
