@@ -10,125 +10,140 @@ export function Navbar() {
   const [location] = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => setIsOpen(false), [location]);
 
   const navLinks = [
     { name: 'Accueil', path: '/' },
     { name: 'Expertise', path: '/expertise' },
     { name: 'RSE', path: '/rse' },
+    { name: 'À propos', path: '/about' },
   ];
 
+  const onDark = !scrolled && !isOpen;
+
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-3' : 'bg-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <Link href="/">
-              <img src={LogoUrl} alt="SRM Logo" className="h-10 w-auto cursor-pointer" />
-            </Link>
-          </div>
+    <header className={`fixed top-0 w-full z-50 transition-colors duration-200 border-b ${
+      onDark ? 'bg-ink border-steel/40 text-paper' : 'bg-paper border-line text-ink'
+    }`}>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex justify-between items-center">
+        <Link href="/" className="flex items-center outline-none">
+          <img src={LogoUrl} alt="SRM, accueil" className="h-10 w-auto" />
+        </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link key={link.name} href={link.path}>
-                <span className={`text-sm font-semibold tracking-wide uppercase cursor-pointer transition-colors duration-200 
-                  ${location === link.path ? 'text-primary' : scrolled ? 'text-slate-600 hover:text-primary' : 'text-white/90 hover:text-white'}`}>
-                  {link.name}
-                </span>
+        <nav aria-label="Principal" className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => {
+            const active = location === link.path;
+            return (
+              <Link
+                key={link.name}
+                href={link.path}
+                aria-current={active ? 'page' : undefined}
+                className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
+                  active ? 'border-signal' : 'border-transparent hover:border-current'
+                }`}
+              >
+                {link.name}
               </Link>
-            ))}
-            <Link href="/contact">
-              <button className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-sm font-medium transition-all text-sm uppercase tracking-wide">
-                Consultation Gratuite
-              </button>
-            </Link>
-          </div>
+            );
+          })}
+          <Link
+            href="/contact"
+            className="bg-primary text-white hover:bg-primary-dark px-5 py-2.5 text-sm font-semibold"
+          >
+            Consultation gratuite
+          </Link>
+        </nav>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
-            <button onClick={() => setIsOpen(!isOpen)} className={scrolled ? 'text-slate-800' : 'text-white'}>
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          className="md:hidden p-2 outline-none"
+          aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
-      {/* Mobile Nav */}
       {isOpen && (
-        <div className="md:hidden bg-white absolute top-full left-0 w-full shadow-lg border-t border-border">
-          <div className="px-4 py-4 flex flex-col space-y-4">
+        <nav aria-label="Principal mobile" className="md:hidden bg-paper text-ink border-t border-line">
+          <ul className="px-5 py-6 space-y-5">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.path} onClick={() => setIsOpen(false)}>
-                <span className={`text-base font-semibold uppercase ${location === link.path ? 'text-primary' : 'text-slate-600'}`}>
-                  {link.name}
-                </span>
-              </Link>
+              <li key={link.name}>
+                <Link href={link.path} className="block text-lg font-semibold">{link.name}</Link>
+              </li>
             ))}
-            <Link href="/contact" onClick={() => setIsOpen(false)}>
-              <button className="bg-primary text-white px-4 py-3 rounded-sm font-medium w-full uppercase tracking-wide">
-                Consultation Gratuite
-              </button>
-            </Link>
-          </div>
-        </div>
+            <li>
+              <Link href="/contact" className="block bg-primary text-white text-center px-4 py-3 font-semibold">
+                Consultation gratuite
+              </Link>
+            </li>
+          </ul>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }
 
 export function Footer() {
+  const expertises = [
+    { name: 'Pétrole & gaz', path: '/expertise/petrole-gaz' },
+    { name: 'Mines & extraction', path: '/expertise/mines' },
+    { name: 'Cimenteries', path: '/expertise/cimenterie' },
+    { name: 'Agroalimentaire', path: '/expertise/agroalimentaire' },
+  ];
+  const entreprise = [
+    { name: 'À propos', path: '/about' },
+    { name: 'Engagement RSE', path: '/rse' },
+    { name: 'Confidentialité', path: '/legal/privacy' },
+  ];
+
   return (
-    <footer className="bg-[#0f172a] text-slate-300 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="col-span-1 md:col-span-1">
-            <img src={LogoUrl} alt="SRM Logo" className="h-12 w-auto mb-6 brightness-0 invert opacity-90" />
-            <p className="text-sm leading-relaxed">
-              Sénégal Roto-Maintenance (SRM) est la référence sénégalaise en maintenance d'équipements tournants industriels. Excellence et expertise au service de votre productivité.
-            </p>
-          </div>
-          <div>
-            <h4 className="text-white font-display font-semibold mb-6">Expertises</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/expertise/petrole-gaz"><span className="hover:text-white cursor-pointer transition-colors">Pétrole & Gaz</span></Link></li>
-              <li><Link href="/expertise/mines"><span className="hover:text-white cursor-pointer transition-colors">Mines & Extraction</span></Link></li>
-              <li><Link href="/expertise/cimenterie"><span className="hover:text-white cursor-pointer transition-colors">Cimenteries</span></Link></li>
-              <li><Link href="/expertise/agroalimentaire"><span className="hover:text-white cursor-pointer transition-colors">Agroalimentaire</span></Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-display font-semibold mb-6">Entreprise</h4>
-            <ul className="space-y-3 text-sm">
-              <li><Link href="/about"><span className="hover:text-white cursor-pointer transition-colors">À Propos</span></Link></li>
-              <li><Link href="/rse"><span className="hover:text-white cursor-pointer transition-colors">Notre Engagement RSE</span></Link></li>
-              <li><Link href="/legal/privacy"><span className="hover:text-white cursor-pointer transition-colors">Confidentialité</span></Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-display font-semibold mb-6">Contact</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-3">
-                <span className="w-5">📍</span>
-                <span>Dakar, Sénégal</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <span className="w-5">✉️</span>
-                <span>contact@srm-senegal.com</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
-          <p>© {new Date().getFullYear()} SRM - Sénégal Roto-Maintenance. Tous droits réservés.</p>
-          <p className="mt-4 md:mt-0 italic tracking-wide text-primary-light">
-            "Fière de construire l'industrie de demain"
+    <footer className="bg-ink text-paper/80">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 grid md:grid-cols-12 gap-12">
+        <div className="md:col-span-4">
+          <img src={LogoUrl} alt="SRM" className="h-12 w-auto mb-6 brightness-0 invert" />
+          <p className="text-sm leading-relaxed max-w-sm">
+            Sénégal Roto-Maintenance (SRM) est la référence sénégalaise en maintenance d'équipements tournants industriels.
           </p>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="text-paper font-display font-semibold text-sm mb-5">Expertises</h2>
+          <ul className="space-y-3 text-sm">
+            {expertises.map((e) => (
+              <li key={e.path}><Link href={e.path} className="hover:text-paper underline-offset-4 hover:underline">{e.name}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="text-paper font-display font-semibold text-sm mb-5">Entreprise</h2>
+          <ul className="space-y-3 text-sm">
+            {entreprise.map((e) => (
+              <li key={e.path}><Link href={e.path} className="hover:text-paper underline-offset-4 hover:underline">{e.name}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-4">
+          <h2 className="text-paper font-display font-semibold text-sm mb-5">Contact</h2>
+          <ul className="space-y-3 text-sm">
+            <li>Dakar, Sénégal</li>
+            <li><a href="mailto:contact@srm-senegal.com" className="hover:text-paper underline-offset-4 hover:underline">contact@srm-senegal.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-steel/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 flex flex-col md:flex-row justify-between gap-2 text-xs text-paper/60">
+          <p>© {new Date().getFullYear()} SRM - Sénégal Roto-Maintenance. Tous droits réservés.</p>
+          <p>Fiers de construire l'industrie de demain.</p>
         </div>
       </div>
     </footer>
@@ -137,9 +152,12 @@ export function Footer() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-primary/20">
+    <div className="min-h-screen flex flex-col">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-paper focus:px-4 focus:py-2">
+        Aller au contenu
+      </a>
       <Navbar />
-      <main className="flex-1">
+      <main id="contenu" className="flex-1">
         {children}
       </main>
       <Footer />

@@ -1,39 +1,17 @@
 import { useParams, Link } from 'wouter';
 import { Section, Button } from '../components/UI';
-import { motion } from 'motion/react';
-import React from 'react';
-import { Settings, Shield, Target, Zap, Wrench, CheckCircle, ChevronRight } from 'lucide-react';
 
-const Breadcrumbs = ({ paths }: { paths: { name: string; href?: string }[] }) => (
-  <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-6 overflow-x-auto whitespace-nowrap scrollbar-hide">
+const Crumbs = ({ paths, onDark = false }: { paths: { name: string; href?: string }[]; onDark?: boolean }) => (
+  <nav aria-label="Fil d'Ariane" className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm mb-8 ${onDark ? 'text-paper/70' : 'text-steel'}`}>
     {paths.map((p, idx) => (
-      <React.Fragment key={idx}>
+      <span key={idx} className="flex items-center gap-2">
         {p.href ? (
-          <Link href={p.href}>
-            <span className="text-white/60 hover:text-white cursor-pointer transition-colors">{p.name}</span>
-          </Link>
+          <Link href={p.href} className={`underline-offset-4 hover:underline ${onDark ? 'hover:text-paper' : 'hover:text-ink'}`}>{p.name}</Link>
         ) : (
-          <span className="text-white">{p.name}</span>
+          <span aria-current="page" className={onDark ? 'text-paper' : 'text-ink'}>{p.name}</span>
         )}
-        {idx < paths.length - 1 && <ChevronRight size={10} className="text-white/40 flex-shrink-0" />}
-      </React.Fragment>
-    ))}
-  </nav>
-);
-
-const DarkBreadcrumbs = ({ paths }: { paths: { name: string; href?: string }[] }) => (
-  <nav className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-6">
-    {paths.map((p, idx) => (
-      <React.Fragment key={idx}>
-        {p.href ? (
-          <Link href={p.href}>
-            <span className="text-slate-500 hover:text-primary cursor-pointer transition-colors">{p.name}</span>
-          </Link>
-        ) : (
-          <span className="text-slate-900">{p.name}</span>
-        )}
-        {idx < paths.length - 1 && <ChevronRight size={10} className="text-slate-300" />}
-      </React.Fragment>
+        {idx < paths.length - 1 && <span aria-hidden="true">/</span>}
+      </span>
     ))}
   </nav>
 );
@@ -86,34 +64,30 @@ const sectorData = {
 export function SectorTemplate({ sectorId }: { sectorId?: string }) {
   const params = useParams<{ id?: string }>();
   const id = sectorId || params?.id;
-  
+
   if (!id) {
-    // List all sectors
     return (
-      <div className="pt-24 pb-12">
-        <Section>
-          <div className="text-center mb-16">
-            <div className="flex justify-center">
-              <DarkBreadcrumbs paths={[
-                { name: 'Accueil', href: '/' },
-                { name: 'Expertise' }
-              ]} />
-            </div>
-            <h1 className="text-5xl font-display font-bold text-slate-900 mb-6">Expertises Sectorielles</h1>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">Découvrez comment SRM répond aux spécificités techniques et réglementaires de chaque grande industrie sénégalaise.</p>
+      <div className="pt-40 pb-12">
+        <Section className="!pt-0">
+          <Crumbs paths={[{ name: 'Accueil', href: '/' }, { name: 'Expertise' }]} />
+          <div className="grid lg:grid-cols-12 gap-12 mb-16">
+            <h1 className="lg:col-span-7 text-5xl md:text-6xl font-bold">Expertises sectorielles</h1>
+            <p className="lg:col-span-4 lg:col-start-9 text-steel text-lg self-end">
+              Comment SRM répond aux spécificités techniques et réglementaires de chaque grande industrie sénégalaise.
+            </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            {Object.entries(sectorData).map(([key, data]) => (
-              <a href={`/expertise/${key}`} key={key} className="group block relative overflow-hidden bg-slate-900 rounded-xl aspect-[16/9]">
-                <img src={data.bg} alt={data.title} className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent p-8 flex flex-col justify-end">
-                  <h3 className="text-2xl font-display font-bold text-white mb-2">{data.title}</h3>
-                  <p className="text-slate-300 line-clamp-2">{data.subtitle}</p>
-                </div>
-              </a>
+          <ul className="border-t border-ink">
+            {Object.entries(sectorData).map(([key, d]) => (
+              <li key={key} className="border-b border-line">
+                <Link href={`/expertise/${key}`} className="group grid md:grid-cols-12 gap-4 items-baseline py-8">
+                  <span className="md:col-span-1 text-sm text-steel">{String(Object.keys(sectorData).indexOf(key) + 1).padStart(2, '0')}</span>
+                  <h2 className="md:col-span-5 text-3xl font-bold group-hover:underline decoration-signal decoration-2 underline-offset-4">{d.title}</h2>
+                  <p className="md:col-span-4 text-steel">{d.subtitle}</p>
+                  <span className="md:col-span-2 md:text-right text-primary font-semibold">Voir le secteur</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
       </div>
     );
@@ -123,93 +97,61 @@ export function SectorTemplate({ sectorId }: { sectorId?: string }) {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-center p-4">
-        <h1 className="text-2xl">Secteur introuvable</h1>
+      <div className="min-h-[70vh] pt-40 px-5 sm:px-8 lg:px-10 max-w-7xl mx-auto">
+        <h1 className="text-4xl font-bold">Secteur introuvable</h1>
+        <div className="mt-8"><Button variant="text" href="/expertise">Voir tous les secteurs</Button></div>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-50">
-      {/* Hero Section */}
-      <section className="relative h-[65vh] flex items-center justify-center pt-20 overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${data.bg})` }}
-        />
-        <div className="absolute inset-0 bg-slate-900/70 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-50 z-10 -bottom-1" />
-
-        <div className="relative z-20 w-full max-w-5xl mx-auto px-4 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="flex justify-center">
-              <Breadcrumbs paths={[
-                { name: 'Accueil', href: '/' },
-                { name: 'Expertise', href: '/expertise' },
-                { name: data.title }
-              ]} />
-            </div>
-            <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-6 leading-tight">
-              {data.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-300 font-light mb-8 max-w-3xl mx-auto">
-              {data.subtitle}
-            </p>
-          </motion.div>
+    <div>
+      <section className="bg-ink text-paper pt-40 pb-20 md:pt-44 md:pb-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <Crumbs onDark paths={[
+            { name: 'Accueil', href: '/' },
+            { name: 'Expertise', href: '/expertise' },
+            { name: data.title },
+          ]} />
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight">{data.title}</h1>
+          <p className="text-xl md:text-2xl text-paper/80 mt-6 max-w-3xl">{data.subtitle}</p>
         </div>
       </section>
 
-      {/* Main Content */}
-      <Section className="!pt-12">
-        <div className="grid md:grid-cols-3 gap-16">
-          <div className="md:col-span-2">
-            <h2 className="text-3xl font-display font-bold text-slate-900 mb-6">Notre Expertise Spécifique</h2>
-            <p className="text-lg text-slate-600 leading-relaxed mb-12">
-              {data.content}
-            </p>
-            
-            <div className="bg-white p-8 border border-slate-100 shadow-sm rounded-xl mb-12">
-              <h3 className="text-xl font-bold flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
-                <Target className="text-primary" /> 
-                Avantages SRM
-              </h3>
-              <ul className="space-y-4">
-                {['Interventions certifiées garantissant le maintien de garantie', 
-                  'Ateliers mobiles pour dépannages d\'urgence sur site',
-                  'Équipes spécialisées avec EPI spécifiques au secteur',
-                  'Protocoles d\'analyse d\'huile et de suivi thermo-vibratoire strict'].map((item, idx) => (
-                  <li key={idx} className="flex gap-4 items-start text-slate-700">
-                    <CheckCircle className="text-emerald-500 w-5 h-5 flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
+      <Section>
+        <div className="grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Notre expertise spécifique</h2>
+            <p className="text-lg text-steel leading-relaxed mb-12">{data.content}</p>
+
+            <h3 className="text-xl font-semibold mb-2">Avantages SRM</h3>
+            <ul className="border-t border-ink">
+              {['Interventions certifiées garantissant le maintien de garantie',
+                'Ateliers mobiles pour dépannages d\'urgence sur site',
+                'Équipes spécialisées avec EPI spécifiques au secteur',
+                "Protocoles d'analyse d'huile et de suivi thermo-vibratoire strict"].map((item) => (
+                <li key={item} className="py-4 border-b border-line flex gap-4">
+                  <span aria-hidden="true" className="font-display text-primary font-bold">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="lg:col-span-4 lg:col-start-9">
+            <div className="border border-ink p-8 lg:sticky lg:top-32">
+              <h2 className="text-xl font-bold mb-6">Normes et certifications</h2>
+              <ul className="mb-8">
+                {data.standards.map((s) => (
+                  <li key={s} className="py-3 border-b border-line text-sm font-medium">{s}</li>
                 ))}
               </ul>
-            </div>
-            
-          </div>
-          
-          <div>
-            <div className="bg-slate-900 text-white p-8 rounded-xl sticky top-24 shadow-2xl">
-              <h3 className="text-xl font-display font-bold mb-6 border-b border-slate-700 pb-4">
-                Normes & Certifications
-              </h3>
-              <div className="flex flex-col gap-4 mb-8">
-                {data.standards.map((s, idx) => (
-                  <div key={idx} className="flex items-center gap-3 bg-slate-800 rounded-sm p-3">
-                    <Shield size={18} className="text-primary-light" />
-                    <span className="font-mono text-sm tracking-wide text-slate-200">{s}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-sm text-slate-400 mb-8">
+              <p className="text-sm text-steel mb-8">
                 Nos procédures qualité assurent une stricte conformité lors de chaque intervention sur vos machines tournantes.
               </p>
-              
-              <Button href="/contact" className="w-full text-center uppercase tracking-wide text-xs">
-                Solliciter une équipe
-              </Button>
+              <Button href="/contact" className="w-full">Solliciter une équipe</Button>
             </div>
-          </div>
+          </aside>
         </div>
       </Section>
     </div>

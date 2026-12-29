@@ -1,5 +1,4 @@
 import { Section, Button } from '../components/UI';
-import { motion } from 'motion/react';
 import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, Globe, Search, Loader2 } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from 'react-leaflet';
@@ -120,12 +119,12 @@ export function Contact() {
   };
 
   return (
-    <div className="bg-slate-50 pt-24 min-h-screen flex flex-col">
+    <div className="bg-paper pt-24 min-h-screen flex flex-col">
       <Section className="!py-12 flex-1">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-display font-bold text-slate-900 mb-6">Demande de Consultation</h1>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+            <h1 className="text-5xl md:text-6xl font-display font-bold text-ink mb-6">Demande de Consultation</h1>
+            <p className="text-xl text-steel max-w-2xl mx-auto">
               Optimisez la disponibilité de vos équipements tournants avec SRM. Laissez-nous vos coordonnées et nos experts vous répondront sous 24h.
             </p>
           </div>
@@ -133,41 +132,41 @@ export function Contact() {
           <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Contact Details */}
             <div className="lg:col-span-1 space-y-8">
-              <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-100">
-                <h3 className="font-display font-bold text-xl text-slate-900 mb-6">Contact Direct</h3>
+              <div className="bg-paper p-8   border border-line">
+                <h3 className="font-display font-bold text-xl text-ink mb-6">Contact Direct</h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                    <div className="w-10 h-10 bg-primary/10  flex items-center justify-center text-primary flex-shrink-0">
                       <Mail size={18} />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 mb-1">Email</p>
-                      <a href="mailto:contact@srm-senegal.com" className="text-slate-600 hover:text-primary transition-colors text-sm">
+                      <p className="text-sm font-semibold text-ink mb-1">Email</p>
+                      <a href="mailto:contact@srm-senegal.com" className="text-steel hover:text-primary transition-colors text-sm">
                         contact@srm-senegal.com
                       </a>
                     </div>
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                    <div className="w-10 h-10 bg-primary/10  flex items-center justify-center text-primary flex-shrink-0">
                       <Phone size={18} />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 mb-1">Téléphone</p>
-                      <a href="tel:+221781509005" className="text-slate-600 hover:text-primary transition-colors text-sm">
+                      <p className="text-sm font-semibold text-ink mb-1">Téléphone</p>
+                      <a href="tel:+221781509005" className="text-steel hover:text-primary transition-colors text-sm">
                         +221 78 150 90 05
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0">
+                    <div className="w-10 h-10 bg-primary/10  flex items-center justify-center text-primary flex-shrink-0">
                       <MapPin size={18} />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 mb-1">Bureau Central</p>
-                      <p className="text-slate-600 text-sm">
+                      <p className="text-sm font-semibold text-ink mb-1">Bureau Central</p>
+                      <p className="text-steel text-sm">
                         Zone Industrielle, Dakar<br/>Sénégal
                       </p>
                     </div>
@@ -175,12 +174,12 @@ export function Contact() {
                 </div>
               </div>
               
-              <div className="bg-slate-900 text-white p-8 rounded-xl shadow-xl">
+              <div className="bg-ink text-white p-8  ">
                  <h3 className="font-display font-bold text-xl mb-4">Urgence 24/7 ?</h3>
-                 <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+                 <p className="text-steel text-sm mb-6 leading-relaxed">
                    En cas de panne bloquante de vos équipements critiques, notre cellule d'intervention rapide est disponible sur la zone régionale.
                  </p>
-                 <a href="tel:+221781509005" className="block text-center font-bold text-emerald-400 bg-emerald-400/10 py-3 rounded-sm border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
+                 <a href="tel:+221781509005" className="block text-center font-bold text-primary-light bg-primary/10 py-3  border border-primary/20 hover:bg-primary/20 transition-colors">
                    Appeler le Support
                  </a>
               </div>
@@ -188,34 +187,34 @@ export function Contact() {
 
             {/* Form */}
             <div className="lg:col-span-2">
-              <div className="bg-white p-8 md:p-12 rounded-xl shadow-lg border border-slate-100">
+              <div className="bg-paper p-8 md:p-12   border border-line">
                 {submitted ? (
-                  <motion.div 
+                  <div 
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-16"
                   >
-                    <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Send size={32} className="text-emerald-600" />
+                    <div className="w-20 h-20 bg-primary/10  flex items-center justify-center mx-auto mb-6">
+                      <Send size={32} className="text-primary" />
                     </div>
-                    <h2 className="text-3xl font-display font-bold text-slate-900 mb-4">Demande Envoyée</h2>
-                    <p className="text-slate-600 text-lg mb-8 max-w-md mx-auto">
+                    <h2 className="text-3xl font-display font-bold text-ink mb-4">Demande Envoyée</h2>
+                    <p className="text-steel text-lg mb-8 max-w-md mx-auto">
                       Merci pour votre confiance. Nos ingénieurs commerciaux vous contacteront dans les plus brefs délais avec une solution personnalisée.
                     </p>
                     <Button onClick={() => setSubmitted(false)}>
                       Nouvelle demande
                     </Button>
-                  </motion.div>
+                  </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {error && (
-                      <div className="p-4 bg-red-50 border border-red-200 text-red-600 text-sm rounded-sm">
+                      <div className="p-4 bg-red-50 border border-red-200 text-red-600 text-sm ">
                         {error}
                       </div>
                     )}
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Nom *</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Nom *</label>
                         <input 
                           type="text" 
                           required 
@@ -223,11 +222,11 @@ export function Contact() {
                           value={formData.lastName}
                           onChange={handleInputChange}
                           placeholder="Votre nom"
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Prénom *</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Prénom *</label>
                         <input 
                           type="text" 
                           required 
@@ -235,14 +234,14 @@ export function Contact() {
                           value={formData.firstName}
                           onChange={handleInputChange}
                           placeholder="Votre prénom"
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all"
                         />
                       </div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Email pro *</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Email pro *</label>
                         <input 
                           type="email" 
                           required 
@@ -250,31 +249,31 @@ export function Contact() {
                           value={formData.email}
                           onChange={handleInputChange}
                           placeholder="nom@entreprise.com"
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Téléphone</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Téléphone</label>
                         <input 
                           type="tel" 
                           name="phone"
                           value={formData.phone}
                           onChange={handleInputChange}
                           placeholder="+221 -- --- -- --"
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all"
                         />
                       </div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Type de besoin *</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Type de besoin *</label>
                         <select 
                           required 
                           name="needType"
                           value={formData.needType}
                           onChange={handleInputChange}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all appearance-none cursor-pointer"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all appearance-none cursor-pointer"
                         >
                           <option value="" disabled>Sélectionner...</option>
                           <option value="preventive">Maintenance Préventive</option>
@@ -285,13 +284,13 @@ export function Contact() {
                         </select>
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Secteur *</label>
+                        <label className="text-sm font-semibold uppercase tracking-wide text-ink">Secteur *</label>
                         <select 
                           required 
                           name="sector"
                           value={formData.sector}
                           onChange={handleInputChange}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all appearance-none cursor-pointer"
+                          className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all appearance-none cursor-pointer"
                         >
                           <option value="" disabled>Sélectionner...</option>
                           <option value="oil">Pétrole & Gaz</option>
@@ -305,7 +304,7 @@ export function Contact() {
                     </div>
 
                     <div className="space-y-3">
-                      <label className="text-sm font-semibold uppercase tracking-wide text-slate-700 block">Localisation de l'intervention *</label>
+                      <label className="text-sm font-semibold uppercase tracking-wide text-ink block">Localisation de l'intervention *</label>
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input 
@@ -315,9 +314,9 @@ export function Contact() {
                               setOutsideSenegal(e.target.checked);
                               if (!e.target.checked) setPosition([14.7167, -17.4677]);
                             }}
-                            className="w-4 h-4 text-primary bg-slate-50 border-slate-300 rounded focus:ring-primary"
+                            className="w-4 h-4 text-primary bg-paper border-line  focus:ring-primary"
                           />
-                          <span className="text-sm text-slate-700">Hors Sénégal</span>
+                          <span className="text-sm text-ink">Hors Sénégal</span>
                         </label>
 
                         {outsideSenegal && (
@@ -333,14 +332,14 @@ export function Contact() {
                                 }
                               }}
                               placeholder="Rechercher Ville/Pays..."
-                              className="w-full text-xs bg-white border border-slate-200 rounded px-8 py-1.5 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                              className="w-full text-xs bg-paper border border-line  px-8 py-1.5 focus:outline-none focus:ring-2 focus:ring-primary/20"
                             />
-                            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-steel" />
                           </div>
                         )}
                       </div>
 
-                      <div className="w-full h-80 bg-slate-100 rounded-sm border border-slate-200 overflow-hidden relative pointer-events-auto shadow-inner">
+                      <div className="w-full h-80 bg-paper-2  border border-line overflow-hidden relative pointer-events-auto ">
                         <MapContainer 
                           center={position} 
                           zoom={outsideSenegal ? 4 : 6} 
@@ -363,11 +362,11 @@ export function Contact() {
                             <Marker key={idx} position={office.pos}>
                               <Popup>
                                 <div className="p-1">
-                                  <p className="font-bold text-slate-900 border-b border-slate-100 pb-1 mb-1">{office.name}</p>
-                                  <p className="text-xs text-slate-600 mb-1 flex items-start gap-1">
+                                  <p className="font-bold text-ink border-b border-line pb-1 mb-1">{office.name}</p>
+                                  <p className="text-xs text-steel mb-1 flex items-start gap-1">
                                     <MapPin size={10} className="mt-0.5" /> {office.address}
                                   </p>
-                                  <p className="text-[10px] text-slate-500 italic">{office.hours}</p>
+                                  <p className="text-[10px] text-steel italic">{office.hours}</p>
                                 </div>
                               </Popup>
                             </Marker>
@@ -383,13 +382,13 @@ export function Contact() {
                         
                         {!outsideSenegal && (
                           <div className="absolute inset-x-0 bottom-4 z-20 pointer-events-none flex justify-center">
-                            <span className="bg-white/90 px-3 py-1.5 rounded-full text-[10px] font-bold shadow-lg text-primary border border-primary/20 uppercase tracking-widest backdrop-blur-sm">
+                            <span className="bg-white/90 px-3 py-1.5  text-[10px] font-bold  text-primary border border-primary/20 uppercase tracking-widest backdrop-blur-sm">
                               Sénégal (Mode Consultation)
                             </span>
                           </div>
                         )}
                       </div>
-                      <p className="text-[10px] text-slate-400 font-medium">
+                      <p className="text-[10px] text-steel font-medium">
                         {outsideSenegal 
                           ? "Utilisez la barre de recherche ou cliquez sur la carte pour nous indiquer le site."
                           : "Explorez nos implantations au Sénégal. Cochez 'Hors Sénégal' pour une autre région."}
@@ -397,7 +396,7 @@ export function Contact() {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold uppercase tracking-wide text-slate-700">Message *</label>
+                      <label className="text-sm font-semibold uppercase tracking-wide text-ink">Message *</label>
                       <textarea 
                         required
                         name="message"
@@ -405,7 +404,7 @@ export function Contact() {
                         onChange={handleInputChange}
                         rows={5}
                         placeholder="Veuillez décrire le type de machine (pompe, compresseur, turbine) et votre besoin..."
-                        className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all resize-none"
+                        className="w-full bg-paper border border-line  px-4 py-3 text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-paper transition-all resize-none"
                       />
                     </div>
 
@@ -425,7 +424,7 @@ export function Contact() {
                           "Envoyer la demande"
                         )}
                       </Button>
-                      <p className="text-center text-xs text-slate-500 mt-4">
+                      <p className="text-center text-xs text-steel mt-4">
                         En soumettant ce formulaire, vous acceptez notre <a href="/legal/privacy" className="text-primary hover:underline">politique de confidentialité</a>.
                       </p>
                     </div>
@@ -444,20 +443,20 @@ export function Legal({ type }: { type?: 'privacy' | 'mentions' }) {
   const isPrivacy = type === 'privacy';
   
   return (
-    <div className="bg-white pt-24 min-h-screen">
-      <Section className="!py-12 border-b border-slate-100 bg-slate-50">
+    <div className="bg-paper pt-24 min-h-screen">
+      <Section className="!py-12 border-b border-line bg-paper">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-ink mb-4">
             {isPrivacy ? 'Politique de Confidentialité & Cookies' : 'Mentions Légales'}
           </h1>
-          <p className="text-xl text-slate-600">
+          <p className="text-xl text-steel">
             {isPrivacy ? 'Conformité avec les lois de protection des données et gestion des cookies.' : 'Informations légales sur SRM - Sénégal Roto-Maintenance.'}
           </p>
         </div>
       </Section>
       
       <Section className="!py-16">
-        <div className="max-w-4xl mx-auto prose prose-slate prose-lg">
+        <div className="max-w-4xl mx-auto prose  prose-lg">
           {isPrivacy ? (
             <>
               <h3>1. Introduction</h3>
