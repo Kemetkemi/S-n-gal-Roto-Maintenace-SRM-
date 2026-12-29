@@ -154,9 +154,9 @@ export function Contact() {
                       <Phone size={18} />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900 mb-1">Téléphone Secrétariat Technique</p>
-                      <a href="tel:+221770000000" className="text-slate-600 hover:text-primary transition-colors text-sm">
-                        +221 77 000 00 00
+                      <p className="text-sm font-semibold text-slate-900 mb-1">Téléphone</p>
+                      <a href="tel:+221781509005" className="text-slate-600 hover:text-primary transition-colors text-sm">
+                        +221 78 150 90 05
                       </a>
                     </div>
                   </div>
@@ -180,7 +180,7 @@ export function Contact() {
                  <p className="text-slate-400 text-sm mb-6 leading-relaxed">
                    En cas de panne bloquante de vos équipements critiques, notre cellule d'intervention rapide est disponible sur la zone régionale.
                  </p>
-                 <a href="tel:+221770000000" className="block text-center font-bold text-emerald-400 bg-emerald-400/10 py-3 rounded-sm border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
+                 <a href="tel:+221781509005" className="block text-center font-bold text-emerald-400 bg-emerald-400/10 py-3 rounded-sm border border-emerald-400/20 hover:bg-emerald-400/20 transition-colors">
                    Appeler le Support
                  </a>
               </div>
@@ -484,10 +484,10 @@ export function Legal({ type }: { type?: 'privacy' | 'mentions' }) {
               <p>Vous pouvez à tout moment révoquer votre consentement via les paramètres de votre navigateur.</p>
               
               <h3>5. Rapports Automatisés</h3>
-              <p>Conformément à nos processus internes, un rapport d'activité du site est compilé quotidiennement et transmis à <strong>Contact@srm-senegal.com</strong> à 08h00. Ce rapport est basé sur les données analytiques anonymisées (visites, pages vues) et les soumissions de formulaires de la veille.</p>
+              <p>Conformément à nos processus internes, un rapport d'activité du site est compilé quotidiennement et transmis à <strong>contact@srm-senegal.com</strong> à 08h00. Ce rapport est basé sur les données analytiques anonymisées (visites, pages vues) et les soumissions de formulaires de la veille.</p>
 
               <h3>6. Vos droits</h3>
-              <p>Conformément à la législation locale en vigueur sur la protection des données personnelles (dont la CDP au Sénégal), vous disposez d'un droit d'accès, de rectification, de portabilité et de suppression de vos données. Vous pouvez exercer ce droit à tout moment en nous écrivant à <strong>Contact@srm-senegal.com</strong>.</p>
+              <p>Conformément à la législation locale en vigueur sur la protection des données personnelles (dont la CDP au Sénégal), vous disposez d'un droit d'accès, de rectification, de portabilité et de suppression de vos données. Vous pouvez exercer ce droit à tout moment en nous écrivant à <strong>contact@srm-senegal.com</strong>.</p>
             </>
           ) : (
             <>
@@ -499,7 +499,7 @@ export function Legal({ type }: { type?: 'privacy' | 'mentions' }) {
                 NINEA : En cours d'immatriculation<br/>
                 RC : SN-DKR-2024-B-XXXX<br/>
                 Contact : contact@srm-senegal.com<br/>
-                Téléphone: +221 77 000 00 00
+                Téléphone: +221 78 150 90 05
               </p>
 
               <h3>2. Directeur de la publication</h3>
