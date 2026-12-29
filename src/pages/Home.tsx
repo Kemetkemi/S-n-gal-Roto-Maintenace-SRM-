@@ -1,231 +1,143 @@
-import { Activity, ShieldCheck, Wrench, BarChart2, Shield, Drill, Cog, Users } from 'lucide-react';
 import { Button, Section } from '../components/UI';
 import { Link } from 'wouter';
-import { motion } from 'motion/react';
 
 const HeroBg = "https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/srm-hero-industrial-henSAicEVe6jPBmHQF3vfd.webp";
 
+// Signature : une courbe de vibration. Le trait gris est l'état de référence,
+// le cuivre marque le pic au-delà du seuil d'alerte.
+function VibrationTrace() {
+  const points = [
+    [0, 60], [20, 52], [40, 66], [60, 40], [80, 58], [100, 30], [120, 62],
+    [140, 48], [160, 70], [180, 44], [200, 56], [220, 12], [240, 58], [260, 50],
+    [280, 66], [300, 46], [320, 60], [340, 54], [360, 64], [380, 50], [400, 58],
+  ];
+  const path = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
+  return (
+    <svg viewBox="0 0 400 80" className="w-full h-auto" role="img"
+      aria-label="Courbe de vibration avec un pic au-delà du seuil d'alerte">
+      <line x1="0" y1="20" x2="400" y2="20" stroke="#c8691f" strokeWidth="1" strokeDasharray="4 4" />
+      <text x="0" y="14" fill="#c8691f" fontSize="10" fontFamily="IBM Plex Sans, sans-serif">seuil d'alerte</text>
+      <path d={path} fill="none" stroke="#f3f0e8" strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="220" cy="12" r="4" fill="#c8691f" />
+    </svg>
+  );
+}
+
 export function Home() {
   const services = [
-    {
-      icon: Activity,
-      title: 'Maintenance Préventive',
-      desc: 'Plans sur mesure, analyse vibratoire ISO 18436, thermographie et alignement laser.',
-    },
-    {
-      icon: Wrench,
-      title: 'Maintenance Corrective',
-      desc: 'Diagnostic rapide et dépannage sur site 24/7. Réparation et remise à neuf.',
-    },
-    {
-      icon: Cog,
-      title: 'Audits Techniques',
-      desc: 'Évaluation approfondie, recommandations d\'optimisation et stratégie de maintenance.',
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Installation Sécurisée',
-      desc: 'Supervision de l\'installation et tests de performance avec formation des opérateurs.',
-    }
+    { n: '01', title: 'Maintenance préventive', desc: 'Plans sur mesure, analyse vibratoire ISO 18436, thermographie et alignement laser.' },
+    { n: '02', title: 'Maintenance corrective', desc: 'Diagnostic rapide et dépannage sur site 24/7. Réparation et remise à neuf.' },
+    { n: '03', title: 'Audits techniques', desc: "Évaluation approfondie, recommandations d'optimisation et stratégie de maintenance." },
+    { n: '04', title: 'Installation sécurisée', desc: "Supervision de l'installation et tests de performance avec formation des opérateurs." },
   ];
 
   const sectors = [
-    {
-      title: 'Pétrole & Gaz',
-      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/sector-petrole-gaz-27vCNxQi6Zz3F5M3KCZDjA.webp',
-      path: '/expertise/petrole-gaz',
-      tags: ['API 610', 'API 670']
-    },
-    {
-      title: 'Mines & Extraction',
-      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/sector-mines-SNavcyLCP32stfZ5HJGWkX.webp',
-      path: '/expertise/mines',
-      tags: ['ISO 10816', 'ISO 45001']
-    },
-    {
-      title: 'Cimenteries',
-      image: 'https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/sector-cimenterie-H6Djaojj8NzuXJdscNnKjd.webp',
-      path: '/expertise/cimenterie',
-      tags: ['ISO 50001', 'Thermique']
-    },
+    { title: 'Pétrole & gaz', path: '/expertise/petrole-gaz', tags: ['API 610', 'API 670'] },
+    { title: 'Mines & extraction', path: '/expertise/mines', tags: ['ISO 10816', 'ISO 45001'] },
+    { title: 'Cimenteries', path: '/expertise/cimenterie', tags: ['ISO 50001', 'Thermique'] },
   ];
 
   return (
     <>
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${HeroBg})` }}
-        />
-        <div className="absolute inset-0 bg-slate-900/70 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 z-10 -bottom-1" />
-
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="flex flex-col items-center relative"
-          >
-            <img 
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/srm-logo-gradient-vert_2a1b21c1.png"
-              alt="SRM Logo"
-              className="h-[160px] w-[160px] mb-8 cursor-pointer hover:scale-105 transition-transform"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            />
-
-            <div className="bg-primary/20 backdrop-blur-md border border-primary/50 text-emerald-100 uppercase tracking-widest text-xs font-semibold px-4 py-1.5 rounded-full mb-8">
-              Pionnier Sénégalais en Équipements Tournants
-            </div>
-            
-            <div className="relative w-full flex justify-center items-center">
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white tracking-tight leading-[1.05] relative z-10">
-                L'excellence<br className="hidden md:block"/> Industrielle
-              </h1>
-            </div>
-            
-            <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 font-light mt-6 relative z-10">
+      <section className="bg-ink text-paper">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-40 pb-20 md:pt-48 md:pb-28 grid lg:grid-cols-12 gap-12 items-end">
+          <div className="lg:col-span-7">
+            <p className="text-primary-light text-sm font-medium mb-8">
+              Pionnier sénégalais en équipements tournants
+            </p>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
+              L'excellence industrielle, au tour de service.
+            </h1>
+            <p className="text-lg md:text-xl text-paper/80 max-w-xl mt-8">
               SRM garantit la fiabilité opérationnelle de vos installations critiques grâce à une expertise technique sans compromis.
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 items-center">
-              <Button size="lg" href="/contact" className="w-full sm:w-auto uppercase text-xs">
-                Demander un Audit
-              </Button>
-              <Button size="lg" variant="outline" href="/expertise" className="w-full sm:w-auto text-white border-slate-500 hover:bg-slate-800 uppercase text-xs">
-                Découvrir Nos Secteurs
+            <div className="flex flex-col sm:flex-row gap-4 mt-10">
+              <Button size="lg" href="/contact">Demander un audit</Button>
+              <Button size="lg" variant="onDark" href="/expertise" className="bg-transparent text-paper border border-paper hover:bg-paper hover:text-ink">
+                Nos secteurs
               </Button>
             </div>
-          </motion.div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative bg-steel/30 border border-steel/60">
+              <img src={HeroBg} alt="" className="w-full h-72 object-cover opacity-70" />
+              <div className="p-6 border-t border-steel/60 bg-ink">
+                <p className="text-xs text-paper/60 mb-3">Signal de vibration, point de contrôle</p>
+                <VibrationTrace />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Intro Bar */}
-      <div className="bg-primary text-white py-12 relative z-20 -mt-1 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-          <h2 className="text-xl md:text-2xl font-light leading-snug font-display">
-            "Fière de construire l'industrie de demain, ensemble."
-          </h2>
-          <div className="flex items-center gap-8">
-            <div className="text-center">
-              <p className="text-4xl font-display font-medium">24/7</p>
-              <p className="text-primary-light text-xs font-bold uppercase tracking-wider">Intervention</p>
+      <div className="border-b border-line">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 grid md:grid-cols-4 gap-8">
+          <p className="md:col-span-1 font-display text-xl font-semibold leading-snug">
+            Fiers de construire l'industrie de demain, ensemble.
+          </p>
+          <dl className="md:col-span-3 grid grid-cols-3 gap-8">
+            <div className="border-l-2 border-primary pl-4">
+              <dt className="text-sm text-steel">Intervention</dt>
+              <dd className="font-display text-4xl font-bold">24/7</dd>
             </div>
-            <div className="text-center">
-              <p className="text-4xl font-display font-medium">95%</p>
-              <p className="text-primary-light text-xs font-bold uppercase tracking-wider">Techniciens Locaux</p>
+            <div className="border-l-2 border-primary pl-4">
+              <dt className="text-sm text-steel">Techniciens locaux</dt>
+              <dd className="font-display text-4xl font-bold">95 %</dd>
             </div>
-            <div className="text-center">
-              <p className="text-4xl font-display font-medium">1er</p>
-              <p className="text-primary-light text-xs font-bold uppercase tracking-wider">Choix RSE</p>
+            <div className="border-l-2 border-primary pl-4">
+              <dt className="text-sm text-steel">Choix RSE</dt>
+              <dd className="font-display text-4xl font-bold">1er</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
 
-      <Section className="bg-white">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h3 className="text-primary text-sm font-bold tracking-widest uppercase mb-3">Notre Savoir-Faire</h3>
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-6 leading-tight">
-              Une Approche Systématique de la Fiabilité
-            </h2>
-            <p className="text-slate-600 text-lg mb-8 leading-relaxed">
-              Nous allons au-delà de la simple réparation. Chez SRM, nous implémentons des stratégies de maintenance conditionnelle basées sur les normes ISO internationales pour prolonger la durée de vie de vos équipements.
+      <Section>
+        <div className="grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-4xl md:text-5xl font-bold">Une approche systématique de la fiabilité</h2>
+            <p className="text-steel text-lg mt-6 leading-relaxed">
+              Au-delà de la réparation, SRM met en place des stratégies de maintenance conditionnelle fondées sur les normes ISO, pour prolonger la durée de vie de vos équipements.
             </p>
-            
-            <div className="grid grid-cols-2 gap-6 mb-8">
-              {services.map((svc, idx) => (
-                <div key={idx} className="flex flex-col items-start">
-                  <div className="w-12 h-12 rounded-lg bg-slate-50 flex items-center justify-center border border-slate-200 mb-4 text-primary">
-                    <svc.icon size={24} strokeWidth={1.5} />
-                  </div>
-                  <h4 className="text-slate-900 font-semibold mb-2">{svc.title}</h4>
-                  <p className="text-sm text-slate-500">{svc.desc}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="relative">
-            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 shadow-2xl relative">
-              {/* Decorative grid pattern */}
-              <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 opacity-[0.03] z-10 pointer-events-none">
-                {Array.from({ length: 36 }).map((_, i) => (
-                  <div key={i} className="border-r border-b border-black" />
-                ))}
-              </div>
-              <img 
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663513345503/gJyJkNWnUrQxtc36x5sr5h/Alignementdesaxes_81e9bf93.jpg" 
-                alt="Alignement Laser de Précision"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute bottom-0 w-full bg-gradient-to-t from-slate-900/90 to-transparent p-8 pt-24 text-white">
-                <div className="flex items-center gap-2 mb-2 text-primary-light font-medium text-sm tracking-wide uppercase">
-                  <Activity size={18} />
-                  <span>Précision Laser</span>
-                </div>
-                <p className="text-xl font-light">Contrôles et réglages d'alignement avec instruments optiques certifiés.</p>
-              </div>
-            </div>
           </div>
+          <ul className="lg:col-span-8 border-t border-ink">
+            {services.map((svc) => (
+              <li key={svc.n} className="grid md:grid-cols-12 gap-4 py-7 border-b border-line">
+                <span className="md:col-span-1 font-display text-sm text-steel pt-1">{svc.n}</span>
+                <h3 className="md:col-span-4 text-xl font-semibold">{svc.title}</h3>
+                <p className="md:col-span-7 text-steel">{svc.desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
-      <Section className="bg-slate-50 border-y border-slate-200" id="secteurs">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h3 className="text-primary text-sm font-bold tracking-widest uppercase mb-3">Domaines Critiques</h3>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-6">
-            Votre Industrie.<br/>Nos Compétences.
-          </h2>
-          <p className="text-slate-600 text-lg">
-            Nous adaptons nos protocoles de maintenance aux réglementations et contraintes spécifiques de chaque grand secteur d'activité.
+      <Section className="bg-paper-2" id="secteurs">
+        <div className="grid lg:grid-cols-12 gap-12 mb-14">
+          <h2 className="lg:col-span-6 text-4xl md:text-5xl font-bold">Votre industrie, nos compétences.</h2>
+          <p className="lg:col-span-5 lg:col-start-8 text-steel text-lg self-end">
+            Nous adaptons nos protocoles aux réglementations et contraintes propres à chaque secteur.
           </p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {sectors.map((s, idx) => (
-             <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-              className="group cursor-pointer"
-            >
-              <Link href={s.path}>
-                <div className="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden h-full flex flex-col">
-                  <div className="aspect-[3/2] overflow-hidden relative">
-                    <img src={s.image} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-                    <div className="absolute top-4 left-4 flex gap-2">
-                       {s.tags.map(t => (
-                         <span key={t} className="bg-white/90 backdrop-blur text-xs font-semibold px-2 py-1 rounded shadow-sm text-slate-700">
-                           {t}
-                         </span>
-                       ))}
-                    </div>
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <h3 className="text-xl font-display font-bold text-slate-900 group-hover:text-primary transition-colors">{s.title}</h3>
-                    <div className="mt-4 flex items-center text-primary text-sm font-semibold tracking-wide uppercase">
-                      Explorer <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
-                    </div>
-                  </div>
+        <ul className="border-t border-ink">
+          {sectors.map((s) => (
+            <li key={s.title} className="border-b border-line">
+              <Link href={s.path} className="group grid md:grid-cols-12 gap-4 items-center py-8 outline-none">
+                <h3 className="md:col-span-5 text-3xl font-bold group-hover:underline decoration-signal decoration-2 underline-offset-4">
+                  {s.title}
+                </h3>
+                <div className="md:col-span-5 flex flex-wrap gap-2">
+                  {s.tags.map((t) => (
+                    <span key={t} className="border border-ink px-2 py-0.5 text-sm">{t}</span>
+                  ))}
                 </div>
+                <span className="md:col-span-2 md:text-right text-primary font-semibold">Voir le secteur</span>
               </Link>
-            </motion.div>
+            </li>
           ))}
-        </div>
-        
-        <div className="mt-12 text-center">
-          <Button variant="outline" href="/expertise">
-            Voir tous nos secteurs d'expertise
-          </Button>
+        </ul>
+        <div className="mt-12">
+          <Button variant="text" href="/expertise">Voir tous nos secteurs d'expertise</Button>
         </div>
       </Section>
     </>

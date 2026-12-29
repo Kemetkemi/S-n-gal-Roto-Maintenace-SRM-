@@ -1,25 +1,53 @@
 @import "tailwindcss";
 
+/*
+  Direction artistique : atelier industriel.
+  Graphite pour la structure, papier chaud pour la lecture,
+  vert de marque pour l'action, cuivre pour un seul signal (seuil, alerte).
+  Aucun coin arrondi, aucune ombre, aucun dégradé.
+*/
 @theme {
-  --color-primary: #059669;
-  --color-primary-dark: #064e3b;
-  --color-primary-light: #34d399;
-  --color-secondary: #ecfdf5;
-  --color-background: #ffffff;
-  --color-foreground: #0f172a;
-  --color-muted: #f1f5f9;
-  --color-muted-foreground: #64748b;
-  --color-border: #e2e8f0;
-  
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #161b1e;
+  --color-paper: #f3f0e8;
+  --color-paper-2: #e8e3d6;
+  --color-steel: #56606a;
+  --color-line: #cfc9bb;
+
+  --color-primary: #2f7d46;
+  --color-primary-dark: #1f5a32;
+  --color-primary-light: #8fd3a0;
+  --color-signal: #c8691f;
+
+  --color-background: #f3f0e8;
+  --color-foreground: #161b1e;
+  --color-muted: #e8e3d6;
+  --color-muted-foreground: #56606a;
+  --color-border: #cfc9bb;
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  html { -webkit-font-smoothing: antialiased; }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    @apply font-sans;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 }
-
